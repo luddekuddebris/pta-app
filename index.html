@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dvJZ5rU4AqrNZHyYcgU/tC3OGNPvkFIrDdxvQzsnywk=' 'sha256-yDHTwArJvMv73I3hveZCpYm48zAx71ByuV/TbJ0hVyE=' 'sha256-kBBd+UoypYk9sUgQh1IZ9V8nFMntIo9XM7CMRpKbSoE=' 'sha256-rC5pIxmFYKllZpTs9jjO3fpSVb3APEgs4Fh1uPpmgjM='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'none'; worker-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dvJZ5rU4AqrNZHyYcgU/tC3OGNPvkFIrDdxvQzsnywk=' 'sha256-yDHTwArJvMv73I3hveZCpYm48zAx71ByuV/TbJ0hVyE=' 'sha256-kBBd+UoypYk9sUgQh1IZ9V8nFMntIo9XM7CMRpKbSoE=' 'sha256-SrHvKeuPIMF+dF8sUXZE6pgfHToPjxDQT3iY8sKXsPk='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'none'; worker-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PTA"><meta name="theme-color" content="#111214"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><link rel="manifest" href="manifest.webmanifest">
 <script>if(self!==top&&location.protocol!="file:"){window.stop();document.documentElement.remove()}try{const p=JSON.parse(localStorage.getItem("pta")||"{}");document.documentElement.dataset.theme=(p.theme=="blue"?"blue":"red")+(p.mode=="light"||p.theme=="light"?"-light":"")}catch(e){}</script>
@@ -34,6 +34,7 @@
 [data-theme=blue-light]{--r1:#FFFFFF;--r2:#E2E5EC;--arc:#1B4BE0;--rarc:#3F4A61;color-scheme:light;--bg:#FFFFFF;--tint:#E5ECFB;--ink:#0C1430;--soft:#4A5470;--rule:#D8DFEE;--spot:#FFFFFF;--work:#C9D7F6;--floor:#AFC2EC;--hi:#0C1430;--w1:#FFFFFF;--w2:#C9D7F6;--wi:#0C1430;--card:#FFFFFF;--rest:#E8EEFB;--drain:#C3D2F3;--ri:#0C1430;--acc:#1B4BE0;--on:#fff;--th1:#FFFFFF;--th2:#C9D7F6;--shirt:#1B4BE0;--shirt2:#1437A8;--shorts:#1B2440;--shorts2:#0F1529;--shorts3:#141B33;--shoe:#2F66F2;--clay:#7C879E;--hot:#1B4BE0;--stage:#42506E;--ring:#1B4BE0;--wall:#8496BC;--mark:#0C1430;--rim1:#FFFFFF;--rim2:#FFFFFF;--kg:#0C1430;--kgi:#fff;--go:#128A3E;--goi:#fff;--hgo:#128A3E;--hgoi:#fff;--rgo:#128A3E;--rgoi:#fff;--mix:#0C1430;--lit:#1B4BE0;--sock:#10131F;--wood:#7A4A22;}
 *{box-sizing:border-box;margin:0;min-width:0}
 body{background:var(--tint);color:var(--ink);font:500 20px/1.38 Barlow,-apple-system,sans-serif;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+html{height:100%;overflow:hidden}body{height:100vh;height:100dvh;overflow:hidden auto;overscroll-behavior:none}
 #app{position:relative;max-width:430px;min-height:100vh;min-height:100dvh;margin:auto;display:flex;flex-direction:column;padding:calc(22px + env(safe-area-inset-top)) 20px 0;background:var(--bg)}
 h1,h2,h3,.n,button,.go,.file,.adj strong,.loglist b,.facts b{font-family:"Barlow Semi Condensed",-apple-system,sans-serif;font-weight:700}
 h1{font-size:54px;line-height:1;letter-spacing:-.01em;overflow-wrap:break-word;text-wrap:balance}h1.mid{font-size:42px}h1.huge{font-size:68px}h2{font-size:37px;line-height:1.06;text-wrap:balance}h3{font-size:27px;line-height:1.15;margin:32px 0 14px}
@@ -94,7 +95,11 @@ label{display:block;margin:20px 0 14px}input{display:block;width:100%;min-height
 @keyframes in{from{opacity:0}}@keyframes out{to{opacity:0}}@keyframes up{from{opacity:0;transform:translateY(14px)}}
 ::view-transition{pointer-events:none}
 @keyframes fwd{from{opacity:.15;transform:translateX(26px)}}@keyframes bck{from{opacity:.15;transform:translateX(-26px)}}@keyframes new{from{opacity:.15;transform:translateY(8px)}}
-#app{overflow-x:clip}.fwd>:not(.tabs,.foot){animation:fwd .24s cubic-bezier(.2,.8,.2,1)}.bck>:not(.tabs,.foot){animation:bck .24s cubic-bezier(.2,.8,.2,1)}.new>:not(.tabs,.foot){animation:new .2s cubic-bezier(.2,.8,.2,1)}.scene canvas{animation:in .3s ease}
+#app{overflow-x:clip}
+/* The part that scrolls; the bar or the buttons below it stand still */
+#app:has(>#page){height:100vh;height:100dvh;padding:0;overflow:hidden}
+#page{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;display:flex;flex-direction:column;padding:calc(22px + env(safe-area-inset-top)) 20px 0}#page>*{flex-shrink:0}@media(pointer:fine){#page{scrollbar-width:thin;scrollbar-color:var(--rule) transparent}}#page~*{margin:0;flex:none}
+.fwd>:not(.tabs,.foot){animation:fwd .24s cubic-bezier(.2,.8,.2,1)}.bck>:not(.tabs,.foot){animation:bck .24s cubic-bezier(.2,.8,.2,1)}.new>:not(.tabs,.foot){animation:new .2s cubic-bezier(.2,.8,.2,1)}.scene canvas{animation:in .3s ease}
 @media(prefers-reduced-motion:reduce){*,::view-transition-old(root),::view-transition-new(root){animation:none!important;transition:none!important}}
 .scene{height:min(318px,37vh)}.scene canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
 .home .scene{height:min(360px,42vh);margin-top:-14px}.ex .scene{height:min(310px,37vh)}.work .scene{height:min(340px,39vh)}.fin .scene{height:min(320px,36vh)}.pick .scene{height:min(300px,35vh);margin-top:-6px}.pick .hero{padding-bottom:10px}
@@ -771,7 +776,7 @@ const btn=(a,l,c='',d='')=>`<button class="${c}" data-a="${a}" ${d}>${c=='go'&&G
 const foot=(...b)=>`<div class="grow"></div><div class="foot stack">${b.join('')}</div>`,BACK=()=>btn('back',L(['Back','Tillbaka']),'alt'),CANCEL=()=>btn('undo',L(['Cancel','Avbryt']),'alt');
 /* What each settings screen can change. Remembered when it opens (s.old), and put back by Cancel */
 /* Number and date of the published version; src/build.py fills them in from version.txt */
-const VER='5 2026-12-30'.split(' ');
+const VER='6 2026-12-30'.split(' ');
 const OWN={set:['lang','sound','theme','mode'],safe:['set',...QS],kit:['kb','db']};
 const menu=(a,l,r='',d='')=>`<li>${btn(a,`<span>${l}</span>${r?`<small>${r}</small>`:''}`,'',d)}</li>`;
 const lines=(w,k)=>w[k].map((i,n)=>`<li>${btn('item',`${thumb(i.id)}<span>${L(by(i.id).n)}<em>${dose(i)} ${sub(i)}${i.kg?`, ${i.kg} kg`:''}</em></span>`,'',`data-k="${k}" data-n="${n}"`)}</li>`).join('');
@@ -878,13 +883,17 @@ let fx=!still&&!!document.startViewTransition;
 let way=0;const FLOW=['work','rest','pause','fin'],inFlow=()=>FLOW.includes(s.v)||!!s.work;
 function draw(keep,then){const was=app.dataset.flow,w=way;way=0;if(!fx||keep||!app.innerHTML||!(was&&inFlow())){paint(keep);if(then)then();if(fx&&!keep&&was!=null)app.classList.add(w>0?'fwd':w<0?'bck':'new');return}
  {const t=document.startViewTransition(()=>{paint();if(then)then()});t.ready.catch(()=>{});t.finished.catch(()=>{});t.updateCallbackDone.catch(()=>{})}}
-function paint(keep){clearInterval(tick);cancelAnimationFrame(raf);const y=scrollY;document.documentElement.lang=L(['en','sv']);const root=document.documentElement,key=P.theme+(P.mode=='light'?'-light':'');if(root.dataset.theme!=key){root.dataset.theme=key;if(Coach)Coach.theme()}const flow=['work','rest','pause'].includes(s.v)||s.work;if(flow)root.dataset.flow=1;else delete root.dataset.flow;app.dataset.flow=inFlow()?1:'';app.innerHTML=V[s.v]();app.className=s.v+(s.work?' help':s.v=='work'?' p-'+s.ph:s.v=='rest'&&end<=Date.now()?' p-ready':'');tint();scrollTo(0,keep?y:s.y||0);delete s.y;
+/* The page itself never scrolls, only what is above the bar at the bottom. Otherwise an iPhone pulls the bar along when he pulls past the top */
+const pane=()=>document.getElementById('page')||document.body;
+function split(){const bar=app.lastElementChild;if(FLOW.includes(s.v)||!bar||!bar.matches('.tabs,.foot'))return;const g=document.createElement('div');g.id='page';while(app.firstChild!=bar)g.append(app.firstChild);app.prepend(g)}
+addEventListener('wheel',e=>{if(e.target==document.body||e.target==document.documentElement)pane().scrollTop+=e.deltaY},{passive:true}); // on a computer: the mouse may be beside the app
+function paint(keep){clearInterval(tick);cancelAnimationFrame(raf);const y=pane().scrollTop;document.documentElement.lang=L(['en','sv']);const root=document.documentElement,key=P.theme+(P.mode=='light'?'-light':'');if(root.dataset.theme!=key){root.dataset.theme=key;if(Coach)Coach.theme()}const flow=['work','rest','pause'].includes(s.v)||s.work;if(flow)root.dataset.flow=1;else delete root.dataset.flow;app.dataset.flow=inFlow()?1:'';app.innerHTML=V[s.v]();split();app.className=s.v+(s.work?' help':s.v=='work'?' p-'+s.ph:s.v=='rest'&&end<=Date.now()?' p-ready':'');tint();pane().scrollTop=keep?y:s.y||0;delete s.y;
  live();shots();
  if(P.cur&&(s.v=='work'||s.v=='rest')){P.cur.p=s.p;save()}}
 /* What moves on the screen */
 function live(late){if(late)shots();mirror();if(!late){if(s.v=='rest'||s.v=='work'){if(s.v=='rest')beeped=0;clock();dial();tick=setInterval(clock,50)}if(s.v=='fin'||s.v=='pause')dial()}
  if(s.v=='pick')spinBody(P.areas.length?P.areas:['legs','back','upper','core']);if(s.v=='home')play(T0.main.map(i=>by(i.id)));if(s.v=='fin')play(JOY);if(s.v=='work'||s.v=='rest')play(by(Q[s.p].i.id),Q[s.p].i.kg);if(s.v=='ex')play(by(s.id),s.k&&W[s.k]&&W[s.k][s.n]?W[s.k][s.n].kg:0)}
-const to=n=>{s.y=scrollY;hist.push(s);s=n;way=1;draw()},rep=n=>{s=n;draw()},copy=o=>JSON.parse(JSON.stringify(o));
+const to=n=>{s.y=pane().scrollTop;hist.push(s);s=n;way=1;draw()},rep=n=>{s=n;draw()},copy=o=>JSON.parse(JSON.stringify(o));
 const lap=()=>{const n=Date.now();P.cur.ms+=Math.min(n-P.cur.t,3e5);P.cur.t=n};
 const spot=()=>W[s.k][s.n];
 function finish(){hush();const all=s.p>=Q.length-1&&s.v=='work',no=P.cur.skip||[],min=Math.max(1,Math.round(P.cur.ms/6e4)),n=nameOf(W),ids=[...new Set(Q.slice(0,s.p+(all?1:0)).filter((q,i)=>!no.includes(i)).map(q=>q.i.id))];P.log.unshift({d:Date.now(),name:n,areas:W.areas||[],min,ids,feel:null,items:W.main.filter(i=>ids.includes(i.id))});P.cur=null;save();hist=[];if(wl)wl.release().catch(()=>{});rep({v:'fin',name:n,min});snd('fin',.15)}
@@ -894,7 +903,7 @@ const A={
 back(){const was=s.v;way=-1;s=hist.pop()||{v:'home'};if(was=='rest')hush();if(s.v=='rest'&&s.left!=null){end=Date.now()+s.left;s.left=null}if(s.v=='rest'&&was=='pause'&&end>Date.now())cues();if(was=='pause'&&s.ph=='held')return draw(0,lead);draw()},home(){hist=[];T0=today();rep({v:'home'})},
 go(b){const v=b.dataset.v;if(v=='pause'){hold();if(s.v=='rest'){s.left=Math.max(0,end-Date.now());hush()}snd('hold')}to(v=='list'?{v,k:b.dataset.k}:v=='pause'?{v,p:s.p}:OWN[v]?{v,old:copy(Object.fromEntries(OWN[v].map(k=>[k,P[k]])))}:{v})},
 undo(){Object.assign(P,s.old);save();A.back()},
-today(){W=T0;to({v:'plan'})},tab(b){if(s.v==b.dataset.v)return scrollTo({top:0,behavior:'smooth'});hist=[];if(b.dataset.v!='home')hist=[{v:'home'}];rep({v:b.dataset.v})},quick(b){const k=b.dataset.k;W=make(k?k.split(','):[],+b.dataset.m||P.min);const q=QUICK.find(q=>b.dataset.m&&q.a.join()==k&&q.m==b.dataset.m);if(q)W.name=L(q.n);to({v:'plan'})},resume(){W=P.cur.w;Q=flat(W);P.cur.t=Date.now();audio();hist=[];rep({v:'work',p:P.cur.p});awake()},
+today(){W=T0;to({v:'plan'})},tab(b){if(s.v==b.dataset.v)return pane().scrollTo({top:0,behavior:'smooth'});hist=[];if(b.dataset.v!='home')hist=[{v:'home'}];rep({v:b.dataset.v})},quick(b){const k=b.dataset.k;W=make(k?k.split(','):[],+b.dataset.m||P.min);const q=QUICK.find(q=>b.dataset.m&&q.a.join()==k&&q.m==b.dataset.m);if(q)W.name=L(q.n);to({v:'plan'})},resume(){W=P.cur.w;Q=flat(W);P.cur.t=Date.now();audio();hist=[];rep({v:'work',p:P.cur.p});awake()},
 area(b){const k=b.dataset.k;P.areas=!k?[]:P.areas.includes(k)?P.areas.filter(a=>a!=k):[...P.areas,k];save();draw(1)},min(b){P.min=+b.dataset.m;save();draw(1)},
 make(){W=make(P.areas,P.min);to({v:'plan'})},again(){W={...make(W.areas,W.min),...(W.name?{name:W.name}:{})};draw()},
 keep(){const n=document.getElementById('in').value.trim()||nameOf(W);W=copy({...W,name:n,sid:Date.now()});P.saved.unshift(W);save();hist=[{v:'home'}];rep({v:'build'})},
