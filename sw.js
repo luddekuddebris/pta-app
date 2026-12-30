@@ -1,7 +1,7 @@
 /* Lets the app open at once, also without internet: always from the copy saved on the phone.
    The browser looks for a newer version of this file each time the app is opened. A new version is saved completely, checked, and only then used.
    It only handles files of this app, from this address, and never touches the training data. */
-const VER = '2696aafee095', BOX = 'pta-app-' + VER, FILES = ['./', 'icon.png', 'manifest.webmanifest'];
+const VER = '9509dc7b8460', BOX = 'pta-app-' + VER, FILES = ['./', 'icon.png', 'manifest.webmanifest'];
 const get = f => fetch(new Request(f, {cache: 'no-cache'})).then(r => { if (!r.ok || r.redirected) throw Error('not usable'); return r; });
 self.addEventListener('install', e => e.waitUntil((async () => {
   const all = await Promise.all(FILES.map(get));

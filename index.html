@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dvJZ5rU4AqrNZHyYcgU/tC3OGNPvkFIrDdxvQzsnywk=' 'sha256-yDHTwArJvMv73I3hveZCpYm48zAx71ByuV/TbJ0hVyE=' 'sha256-kBBd+UoypYk9sUgQh1IZ9V8nFMntIo9XM7CMRpKbSoE=' 'sha256-ChsGVoSO4baoAselFVVpILKJn1Pqg6Tv7q3wIfpElAk='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'none'; worker-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dvJZ5rU4AqrNZHyYcgU/tC3OGNPvkFIrDdxvQzsnywk=' 'sha256-yDHTwArJvMv73I3hveZCpYm48zAx71ByuV/TbJ0hVyE=' 'sha256-kBBd+UoypYk9sUgQh1IZ9V8nFMntIo9XM7CMRpKbSoE=' 'sha256-LNazuQLHmJMkfuSdG7yLxI4rpg1E4+JVqU+UPK9C58A='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'none'; worker-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PTA"><meta name="theme-color" content="#111214"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><link rel="manifest" href="manifest.webmanifest">
 <script>if(self!==top&&location.protocol!="file:"){window.stop();document.documentElement.remove()}try{const p=JSON.parse(localStorage.getItem("pta")||"{}");document.documentElement.dataset.theme=(p.theme=="blue"?"blue":"red")+(p.mode=="light"||p.theme=="light"?"-light":"")}catch(e){}</script>
@@ -49,7 +49,7 @@ button:active,.file:active{transform:scale(.97);filter:brightness(.94);transitio
 .go{background:var(--go);color:var(--goi);font-size:32px;min-height:92px}
 .alt,.file{background:var(--tint)}.big{min-height:112px;font-size:32px;text-align:left;padding:14px 22px}.big em{color:var(--soft)}.sm{font-size:22px;min-height:80px}
 .row{display:flex;gap:12px}.stack{display:grid;gap:12px}
-.foot{position:sticky;bottom:0;margin:0 -20px;padding:14px 20px calc(16px + env(safe-area-inset-bottom));background:var(--bg);z-index:2}
+.foot{position:sticky;bottom:0;margin:0 -20px;padding:14px 20px max(16px,env(safe-area-inset-bottom) - 6px);background:var(--bg);z-index:2}
 .hero{background:linear-gradient(var(--bg) env(safe-area-inset-top),transparent calc(120px + env(safe-area-inset-top))),radial-gradient(75% 52% at 50% 42%,var(--spot),var(--work) 100%);color:var(--hi);margin:calc(-22px - env(safe-area-inset-top)) -20px 0;padding:calc(14px + env(safe-area-inset-top)) 20px 26px;overflow:hidden}
 .hero p{font-size:20px;margin-top:8px}.slim{padding-top:calc(24px + env(safe-area-inset-top))}
 .home .hero{background:linear-gradient(var(--bg) env(safe-area-inset-top),transparent calc(120px + env(safe-area-inset-top))),radial-gradient(80% 34% at 50% 32%,var(--spot),var(--work) 100%)}
@@ -83,7 +83,7 @@ button:active,.file:active{transform:scale(.97);filter:brightness(.94);transitio
 .yn{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px 0;border-bottom:1.5px solid var(--rule)}.yn p{grid-column:1/3}
 label{display:block;margin:20px 0 14px}input{display:block;width:100%;min-height:76px;margin-top:8px;border:2px solid var(--soft);border-radius:14px;background:var(--bg);color:var(--ink);font:500 22px Barlow;padding:0 16px}
 .file{position:relative;margin:0;overflow:hidden}.file input{position:absolute;inset:0;height:100%;margin:0;opacity:0;cursor:pointer}.file:focus-within{outline:4px solid var(--ink)}
-.tabs{position:sticky;bottom:0;margin:auto -20px 0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg);border-top:1.5px solid var(--rule);padding:4px 4px calc(4px + env(safe-area-inset-bottom));z-index:3}
+.tabs{position:sticky;bottom:0;margin:auto -20px 0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg);border-top:1.5px solid var(--rule);padding:4px 4px max(4px,env(safe-area-inset-bottom) - 14px);z-index:3}
 .tabs button{min-height:76px;padding:8px 0;font-size:18px;display:grid;justify-items:center;align-content:center;gap:5px;color:var(--soft)}.tabs svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.tabs [aria-current]{color:var(--ink);background:var(--tint)}.tabs [aria-current] svg{color:var(--hot);stroke-width:2.8}
 .top{display:flex;justify-content:space-between;gap:16px;font-weight:700}
 #app.work{background:radial-gradient(80% 36% at 50% 30%,var(--w1),var(--w2) 100%);color:var(--wi);overflow:hidden}.work .scene svg{height:min(330px,37vh)}.work .foot{background:none;position:relative}.work .alt{background:color-mix(in srgb,var(--mix) 17%,transparent)}.work .go{background:var(--hgo);color:var(--hgoi)}#app.fin button{background:color-mix(in srgb,var(--mix) 17%,transparent)}
@@ -134,7 +134,8 @@ button.wt.on{background:var(--ink);color:var(--bg);box-shadow:none}.wt.on i{back
 .top{font-size:22px;font-family:"Barlow Semi Condensed",-apple-system,sans-serif}
 #app.work .scene{flex:1 1 210px;height:auto;min-height:190px;max-height:430px;margin-top:4px}
 #app.rest,#app.pause{background:linear-gradient(var(--r2) env(safe-area-inset-top),transparent calc(120px + env(safe-area-inset-top))),radial-gradient(85% 40% at 50% 32%,var(--r1),var(--r2) 100%);color:var(--ri);overflow:hidden}
-:is(.work,.rest,.pause) .foot{background:none;position:relative;padding-top:18px}:is(.rest,.pause) .alt{background:color-mix(in srgb,var(--mix) 17%,transparent)}
+/* more room above the swipe bar than in other screens: a tap on the big button must not leave the app */
+:is(.work,.rest,.pause) .foot{background:none;position:relative;padding-top:18px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}:is(.rest,.pause) .alt{background:color-mix(in srgb,var(--mix) 17%,transparent)}
 .row.three{gap:10px}.three button{font-size:23px;padding:8px 4px}
 .ring{fill:none;stroke-width:9;stroke-linecap:round}.ring .tr{stroke:var(--arc);opacity:.2}.ring .ar{stroke:var(--arc);stroke-dasharray:1 1}
 .work .scene .ring,.fin .scene .ring{position:absolute;inset:0;margin:auto;width:auto;height:min(94%,390px,100vw - 40px);aspect-ratio:1;animation:in .4s ease both}.scene canvas,.scene #fig{position:relative;z-index:1}
@@ -780,7 +781,7 @@ const btn=(a,l,c='',d='')=>`<button class="${c}" data-a="${a}" ${d}>${c=='go'&&G
 const foot=(...b)=>`<div class="grow"></div><div class="foot stack">${b.join('')}</div>`,BACK=()=>btn('back',L(['Back','Tillbaka']),'alt'),CANCEL=()=>btn('undo',L(['Cancel','Avbryt']),'alt');
 /* What each settings screen can change. Remembered when it opens (s.old), and put back by Cancel */
 /* Number and date of the published version; src/build.py fills them in from version.txt */
-const VER='7 2026-12-30'.split(' ');
+const VER='8 2026-12-30'.split(' ');
 const OWN={set:['lang','sound','theme','mode'],safe:['set',...QS],kit:['kb','db']};
 const menu=(a,l,r='',d='')=>`<li>${btn(a,`<span>${l}</span>${r?`<small>${r}</small>`:''}`,'',d)}</li>`;
 const lines=(w,k)=>w[k].map((i,n)=>`<li>${btn('item',`${thumb(i.id)}<span>${L(by(i.id).n)}<em>${dose(i)} ${sub(i)}${i.kg?`, ${kilo(i.kg)} kg`:''}</em></span>`,'',`data-k="${k}" data-n="${n}"`)}</li>`).join('');
