@@ -1,6 +1,6 @@
 /* Lets the app open without internet. It asks for the newest version first and falls back on the saved copy.
    It only handles files of this app, from this address, and never touches the training data. */
-const BOX = 'pta-app-b97728599bcd', FILES = ['./', 'icon.png', 'manifest.webmanifest'];
+const BOX = 'pta-app-cd02184bd522', FILES = ['./', 'icon.png', 'manifest.webmanifest'];
 self.addEventListener('install', e => e.waitUntil(caches.open(BOX).then(c => c.addAll(FILES.map(f => new Request(f, {cache: 'no-cache'})))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('pta-app-') && n != BOX).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
