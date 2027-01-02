@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dvJZ5rU4AqrNZHyYcgU/tC3OGNPvkFIrDdxvQzsnywk=' 'sha256-yDHTwArJvMv73I3hveZCpYm48zAx71ByuV/TbJ0hVyE=' 'sha256-kBBd+UoypYk9sUgQh1IZ9V8nFMntIo9XM7CMRpKbSoE=' 'sha256-2CX/NjzxTcIu7fEwUVqKAxxaIHwfBDXUGHRnYGdRR1M='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'none'; worker-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dvJZ5rU4AqrNZHyYcgU/tC3OGNPvkFIrDdxvQzsnywk=' 'sha256-yDHTwArJvMv73I3hveZCpYm48zAx71ByuV/TbJ0hVyE=' 'sha256-kBBd+UoypYk9sUgQh1IZ9V8nFMntIo9XM7CMRpKbSoE=' 'sha256-snipaB8+TWo/YxS+NkIcxPrbyTwVhjvfO8iKNMMAZXc='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'none'; worker-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PTA"><meta name="theme-color" content="#111214"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><link rel="manifest" href="manifest.webmanifest">
 <script>if(self!==top&&location.protocol!="file:"){window.stop();document.documentElement.remove()}try{const p=JSON.parse(localStorage.getItem("pta")||"{}");document.documentElement.dataset.theme=(p.theme=="blue"?"blue":"red")+(p.mode=="light"||p.theme=="light"?"-light":"")}catch(e){}</script>
@@ -697,12 +697,10 @@ function play(list,kg){cancelAnimationFrame(raf);const box=app.querySelector('.s
  const same=(a,b)=>JSON.stringify([a.c,a.d,a.w,a.g])==JSON.stringify([b.c,b.d,b.w,b.g]),many=list.length>1;let n=0,seen=-1,x=list[0],alt,prev=0,half=false,shown=-1e4,beat=0;
  const time=()=>{const i=anim.pi;return alt?[880,880]:x.id=='fast'?[[1100,1500],[800,1300],[1700,2100]][i]:x.ar[0]=='fitness'?[620,760]:many?[1500,2200]:[1900,2900]}; // [moving, whole step] in ms
  const start=()=>{alt=x.ar[0]=='fitness'&&same(x.k[0],x.k[2]);beat=0;anim={step:0,pi:0,from:undefined,at:0,hold:still};anim.at=performance.now()-time()[0]};start();
- /* Sound for the next step, placed ahead of time on the audio clock */
- const step=t=>{const w=anim.at+time()[1]-t;if(bus&&w>0&&Date.now()+w<end-200)snd('step'+beat%2,w/1000,bus)};
  const f=t=>{if(prev&&t-prev<10){raf=requestAnimationFrame(f);return} // 60 pictures a second are enough, also on a 120 Hz screen
   if(Coach&&anim.idle&&t-touched>900&&!half){half=true;raf=requestAnimationFrame(f);return} // standing still, only his breathing moves: 30 are enough, and the phone stays cool
-  const run=s.v=='work'&&s.ph=='run';if(run!=!!anim.run){anim.run=run;if(HOLD.includes(x.id)&&!still){anim.from=pose.last;anim.step=anim.pi=run?2:0;anim.at=t;anim.hold=run}else if(run&&alt){anim.at=t;beat=0;step(t)}}let [mv,cyc]=time(),q=t-anim.at;
-  if(!anim.hold&&q>=cyc){anim.at=q>cyc+100?t:anim.at+cyc;beat++;if(run&&alt)step(t);
+  const run=s.v=='work'&&s.ph=='run';if(run!=!!anim.run){anim.run=run;if(HOLD.includes(x.id)&&!still){anim.from=pose.last;anim.step=anim.pi=run?2:0;anim.at=t;anim.hold=run}else if(run&&alt){anim.at=t;beat=0}}let [mv,cyc]=time(),q=t-anim.at;
+  if(!anim.hold&&q>=cyc){anim.at=q>cyc+100?t:anim.at+cyc;beat++;
    if(many&&beat%(alt?6:3)==0){x=list[n=(n+1)%list.length];start();shown=t;if(Coach)Coach.reset();if(cap)cap.textContent=L(x.n)}
    else if(alt){anim.from=anim.pi;anim.pi=1-anim.pi;anim.step=many?0:Math.floor(beat/4)%3}
    else{anim.from=undefined;anim.pi=anim.step=(anim.step+1)%3}
@@ -717,7 +715,7 @@ const JOY={ar:['fitness'],n:['',''],k:[{...UP,w:[118,2],g:[88,4]},{...UP,a:[102,
 const flat2d=`<div class="scene"><svg id="fig" ${VB} aria-hidden="true"></svg></div>`;let scene='<div class="scene"></div>';
 /* Small pictures: drawn once per look, then kept on the phone (IndexedDB), so later they are there at once.
    Those on screen come first; the rest are drawn one by one while he is not touching anything and the athlete stands still. */
-const ART='4f599f390f',DRAWN={},lookKey=()=>document.documentElement.dataset.theme;
+const ART='41cd2a1fd5',DRAWN={},lookKey=()=>document.documentElement.dataset.theme;
 const store=new Promise(ok=>{try{const r=indexedDB.open('pta-pics',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>ok(r.result);r.onerror=r.onblocked=()=>ok(null)}catch(e){ok(null)}});
 function pics(){const k=lookKey();if(DRAWN[k])return DRAWN[k];const o=DRAWN[k]={url:{},read:false},done=()=>{if(!o.read){o.read=true;shots()}};setTimeout(done,1500);
  store.then(db=>{if(!db)return done();const q=db.transaction('p').objectStore('p'),at=ART+'|'+k+'|',r=IDBKeyRange.bound(at,at+'\uffff'),a=q.getAllKeys(r),b=q.getAll(r);a.onerror=b.onerror=done;b.onsuccess=()=>{a.result.forEach((n,i)=>{const f=b.result[i];if(f instanceof Blob)o.url[n.slice(at.length)]=URL.createObjectURL(f)});done()}}).catch(done);return o}
@@ -854,7 +852,7 @@ const btn=(a,l,c='',d='')=>`<button class="${c}" data-a="${a}" ${d}>${c=='go'&&G
 const foot=(...b)=>`<div class="grow"></div><div class="foot stack">${b.join('')}</div>`,BACK=()=>btn('back',L(['Back','Tillbaka']),'alt'),CANCEL=()=>btn('undo',L(['Cancel','Avbryt']),'alt');
 /* What each settings screen can change. Remembered when it opens (s.old), and put back by Cancel */
 /* Number and date of the published version; src/build.py fills them in from version.txt */
-const VER='10 2027-01-02'.split(' ');
+const VER='11 2027-01-02'.split(' ');
 const OWN={set:['lang','sound','theme','mode'],safe:['set',...QS],kit:['kb','db']};
 const menu=(a,l,r='',d='')=>`<li>${btn(a,`<span>${l}</span>${r?`<small>${r}</small>`:''}`,'',d)}</li>`;
 /* What one exercise gets in a style with a fixed clock: 4 × 20 s, or 40, 20, 10 s */
@@ -970,7 +968,7 @@ function dial(){const a=app.querySelector('.ar');if(!a)return;const ms=Math.max(
 /* Sounds. A soft mallet, going up, means start. A ringing bell means that the work is over: struck twice = rest or done, once = switch side.
    So the two cannot be mixed up without looking. Ground notes 390 to 1050 Hz with overtones, where older ears hear well. Each entry: [start, Hz, length, strength, 1 = bell]. */
 const C5=523.25,E5=659.25,G5=783.99,C6=1046.5,SND={tick:[[0,C5,.28,.42]],go:[[0,C5,.3,.6],[.14,G5,1.1,.75]],stop:[[0,880,.9,.62,1],[.3,880,2.2,.72,1]],side:[[0,880,1.6,.7,1]],ready:[[0,C5,.5,.55],[.18,E5,.5,.6],[.36,G5,1.5,.75]],done:[[0,C5,.35,.4],[0,G5,.45,.3]],hold:[[0,392,.6,.6]],
- fin:[[0,C5,.5,.5],[.15,E5,.5,.5],[.3,G5,.5,.55],[.48,C6,2.2,.45],[.48,G5,2.2,.26],[.48,E5,2.2,.22]],step0:[[0,E5,.13,.3]],step1:[[0,C5,.13,.3]]};
+ fin:[[0,C5,.5,.5],[.15,E5,.5,.5],[.3,G5,.5,.55],[.48,C6,2.2,.45],[.48,G5,2.2,.26],[.48,E5,2.2,.22]]};
 let out,bus;
 const TONE=[[1,1,1],[2,.5,1.4],[3,.27,1.8],[4,.12,2.2]],BELL=[[.5,.22,.8],[1,1,1],[1.19,.55,1.15],[1.56,.4,1.5],[2,.6,1.7],[2.66,.35,2.4],[3.76,.25,3.6],[5.1,.14,5.5]]; // overtone, strength, how much faster it fades
 function strike(x,to,t,f,d,v,bell){const g=x.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(bell?v*.62:v,t+(bell?.002:.005));g.gain.exponentialRampToValueAtTime(.0008,t+d);g.connect(to);(bell?BELL:TONE).forEach(([m,k,q])=>{const o=x.createOscillator(),h=x.createGain();o.frequency.value=f*m;h.gain.setValueAtTime(k,t);h.gain.exponentialRampToValueAtTime(.0008,t+d/q);o.connect(h).connect(g);o.start(t);o.stop(t+d+.02)})}
